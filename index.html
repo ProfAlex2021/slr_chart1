@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RQ1 · Diagrama de Ishikawa das novas fases de RSL</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <div class="titulo">
+    <h1>Novas fases do processo de RSL em Engenharia de Software</h1>
+    <p class="sub" id="subtitulo">Diagrama de Ishikawa em linha do tempo · fases e atividades com <code>evidence_quality: explicit</code> e nomes diferentes de Planning / Conducting / Reporting (Kitchenham)</p>
+  </div>
+  <div class="controles">
+    <label class="ctl"><input type="checkbox" id="agrupar" checked> Agrupar fases de mesmo nome</label>
+    <fieldset class="ctl contexto" id="contextos">
+      <legend>Contexto da fase</legend>
+    </fieldset>
+    <label class="ctl">De <select id="anoIni"></select></label>
+    <label class="ctl">até <select id="anoFim"></select></label>
+    <label class="ctl">Ramificações por fase
+      <select id="maxRamos">
+        <option value="6">6</option>
+        <option value="10" selected>10</option>
+        <option value="20">20</option>
+        <option value="0">todas</option>
+      </select>
+    </label>
+    <label class="ctl busca"><input type="search" id="busca" placeholder="Filtrar por fase ou atividade…"></label>
+    <div class="ctl zoom">
+      <button type="button" id="zoomMenos" title="Diminuir zoom">−</button>
+      <span id="zoomValor">100%</span>
+      <button type="button" id="zoomMais" title="Aumentar zoom">+</button>
+      <button type="button" id="zoomAjustar" title="Ajustar à altura da janela">Ajustar</button>
+      <button type="button" id="baixarSvg" title="Baixar o diagrama como SVG">SVG</button>
+    </div>
+  </div>
+  <div class="legenda" id="legenda"></div>
+</header>
+
+<main class="area">
+  <div class="palco" id="palco" tabindex="0" aria-label="Diagrama de Ishikawa; arraste para navegar, Ctrl + roda do mouse para zoom">
+    <svg id="diagrama" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de Ishikawa das novas fases de RSL"></svg>
+    <p class="vazio" id="vazio" hidden>Nenhuma fase atende aos filtros atuais.</p>
+  </div>
+  <aside class="painel" id="painel" hidden aria-live="polite">
+    <button type="button" class="fechar" id="fecharPainel" title="Fechar">×</button>
+    <div id="painelConteudo"></div>
+  </aside>
+</main>
+
+<section class="rodape">
+  <details>
+    <summary>Critérios, contagens e fases excluídas</summary>
+    <div id="criterios"></div>
+  </details>
+</section>
+
+<div class="dica" id="dica" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
